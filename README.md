@@ -15,6 +15,7 @@ The studio's public website: three static pages, one stylesheet and one font fil
 | `favicon.svg` | Browser tab icon (the studio mark) |
 | `fonts/nunito-800.woff` | Nunito ExtraBold for headings, a Latin subset made from `../Branding/fonts/Nunito.ttf`; licence in `fonts/OFL.txt` |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
+| `sitemap.xml`, `robots.txt` | The list of pages for search engines (submitted in Google Search Console) and the file that points crawlers to it. A new page goes into `sitemap.xml` and into `PAGES` of `scripts/check_site.py` |
 | `scripts/` | The check run before publishing (`test.ps1` / `test.sh` → `check_site.py`) and `app_privacy_page.py`, which makes an app's privacy and terms pages |
 
 Everything outside the table (README, scripts, CI) is also visible on the published site's repository, which is public; nothing secret belongs here.
@@ -31,7 +32,7 @@ Edit `index.html` or `privacy.html`, then run the check:
 bash scripts/test.sh
 ```
 
-It fails when a page loads something from another server, has a script, links to a missing file or anchor, or still contains `PLACEHOLDER`. Commit and push; GitHub Pages republishes within a minute or two.
+It fails when a page loads something from another server, has a script, links to a missing file or anchor, still contains `PLACEHOLDER`, lacks its own `<link rel="canonical">` address, or is missing from `sitemap.xml`. The canonical address matters because GitHub Pages serves every page also without `.html` (and the home page also as `/index.html`); without it Google Search Console reports the pairs as duplicates without a canonical page. Commit and push; GitHub Pages republishes within a minute or two.
 
 ## Where it runs today
 
