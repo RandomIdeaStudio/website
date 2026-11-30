@@ -71,6 +71,10 @@ head = head.replace("<title>Privacy policy · Random Idea Studio</title>",
                     f"<title>{title} of Second Shift Manager · Random Idea Studio</title>")
 head = re.sub(r'<meta name="description" content="[^"]*">',
               f'<meta name="description" content="{description}">', head)
+# The template's canonical address names the template; the page names itself, and must stay
+# listed in sitemap.xml (check_site.py checks both).
+head = re.sub(r'<link rel="canonical" href="[^"]*">',
+              f'<link rel="canonical" href="https://randomideastudio.com/{out.name}">', head)
 indent = "      "
 content = [
     '<p class="eyebrow">Second Shift Manager</p>',
