@@ -153,6 +153,7 @@ section.band { padding-block: 72px; border-top: 1px solid var(--line); }
 .project .kind { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 .project .status { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); }
 .project .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--teal); }
+.store-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .project .body { display: grid; gap: 10px; min-width: 0; }
 .project .body p { color: var(--muted); }
 .project .why { color: var(--fg); font-size: 0.97rem; }
